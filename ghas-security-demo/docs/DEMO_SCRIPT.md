@@ -20,7 +20,13 @@ expected result rather than claiming an alert.
    corresponding organization settings), run a dry run, review matches, and
    publish the pattern. UI labels may differ. Custom patterns require
    appropriate licensing, administrator permissions, and configuration.
-   `demo/sample_secrets.txt` is synthetic and not a provider token.
+   The markers in [`scanning_secrets`](../scanning_secrets) and
+   [`demo/sample_secrets.txt`](../demo/sample_secrets.txt) are synthetic and
+   are not provider tokens. `scanning_secrets` also includes a PostgreSQL
+   connection string using a reserved `.invalid` hostname and a dummy HTTP
+   Basic authorization header. To scan for those two formats, enable
+   **Settings > Advanced Security > Secret Protection > Generic patterns**
+   where available.
 4. Leave the separate push-protection test file or branch uncommitted until
    the live demo. Do not copy real credentials, keys, or access tokens.
 
