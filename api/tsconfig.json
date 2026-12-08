@@ -9,6 +9,6 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "../ghas-security-demo/check_security_vulnerabilities.ts"],
   "exclude": ["node_modules", "dist"]
 }
