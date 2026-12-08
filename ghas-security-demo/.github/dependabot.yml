@@ -1,0 +1,6 @@
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/ghas-security-demo"
+    schedule:
+      interval: "weekly"
