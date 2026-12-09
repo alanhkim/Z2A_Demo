@@ -14,19 +14,20 @@ expected result rather than claiming an alert.
    features in the README. A local branch alone is not scanned: use an eligible
    PR or protected/default branch, or an authorized advanced setup. Wait for
    analysis and dependency ingestion; check the actual run and alerts.
-3. For custom secret scanning, define the pattern
+3. For a personal public repository, use the synthetic Stripe webhook signing
+   secret in [`scanning_secrets`](../scanning_secrets). It targets GitHub's
+   built-in [`stripe_webhook_signing_secret` provider pattern](https://docs.github.com/en/code-security/reference/secret-security/supported-secret-scanning-patterns#supported-provider-patterns).
+   No custom or generic pattern is required. GitHub lists this pattern for
+   user alerts, not push protection. After the fixture is pushed, check for
+   an actual alert before presenting it; synthetic matches are not guaranteed.
+   For an eligible organization repository, the separate custom-pattern demo
+   uses the synthetic marker in [`demo/sample_secrets.txt`](../demo/sample_secrets.txt).
+   Define the pattern
    `GHAS_DEMO_TOKEN_[A-Z0-9]{12}` in the repository's **Settings > Code
    security and analysis > Secret scanning > Custom patterns** (or the
    corresponding organization settings), run a dry run, review matches, and
    publish the pattern. UI labels may differ. Custom patterns require
    appropriate licensing, administrator permissions, and configuration.
-   The markers in [`scanning_secrets`](../scanning_secrets) and
-   [`demo/sample_secrets.txt`](../demo/sample_secrets.txt) are synthetic and
-   are not provider tokens. `scanning_secrets` also includes a PostgreSQL
-   connection string using a reserved `.invalid` hostname and a dummy HTTP
-   Basic authorization header. To scan for those two formats, enable
-   **Settings > Advanced Security > Secret Protection > Generic patterns**
-   where available.
 4. Leave the separate push-protection test file or branch uncommitted until
    the live demo. Do not copy real credentials, keys, or access tokens.
 
@@ -58,7 +59,7 @@ root on its default branch. Do not merge an update before the demo ends.
 
 ## 18-23 min: secret scanning and push protection
 
-Open **Security > Secret scanning** and show any actual custom-pattern alert,
+Open **Security > Secret scanning** and show any actual provider or custom-pattern alert,
 including its synthetic nature. Explain dry runs, publishing, licensing, and
 ownership of remediation. For a live push-protection test, use a separate
 uncommitted, ignored `demo/push_protection_test.txt` or a separate disposable
